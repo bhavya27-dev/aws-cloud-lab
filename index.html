@@ -1,1 +1,460 @@
-<h1>Hello from AWS EC2 cloud server</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOUDS Association Portal | SCEM CSE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #090d16;
+            --sidebar-bg: #111827;
+            --card-bg: #1f293d;
+            --accent-neon: #00f2fe;
+            --accent-purple: #7928ca;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* App Console Layout */
+        .app-shell {
+            width: 100%;
+            max-width: 1100px;
+            height: 720px;
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 300px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-neon), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-align: left;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-item.active {
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-neon);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .sys-status {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-neon);
+        }
+
+        /* Content Stage */
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Custom Form Styling */
+        .terminal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-neon);
+        }
+
+        .field-group input, 
+        .field-group select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .field-group select option {
+            background: #111827;
+            color: var(--text-main);
+        }
+
+        .field-group input:focus, 
+        .field-group select:focus {
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-action {
+            margin-top: 10px;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent-neon), #0076ff);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-action:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Dynamic Terminal Output */
+        #statusBox {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        #statusBox.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+
+        #statusBox.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        /* Framework / Directives Cards */
+        .info-block {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-block h3 {
+            font-size: 1rem;
+            color: var(--accent-neon);
+            margin-bottom: 10px;
+        }
+
+        .info-block p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .info-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .code-list {
+            list-style: none;
+        }
+
+        .code-list li {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .code-list li::before {
+            content: ">";
+            font-family: 'Fira Code', monospace;
+            position: absolute;
+            left: 0;
+            color: var(--accent-neon);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 850px) {
+            .app-shell {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .nav-item {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .sys-status {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        
+        <!-- Left Navigation Sidebar -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <h1>CLOUDS Portal</h1>
+                    <p>SCEM CSE Department</p>
+                </div>
+
+                <nav class="nav-menu">
+                    <button class="nav-item active" onclick="navigate('joinTab', this)">
+                        <span>⚡</span> Access Gateway
+                    </button>
+                    <button class="nav-item" onclick="navigate('institutionTab', this)">
+                        <span>🏫</span> Institution Directives
+                    </button>
+                    <button class="nav-item" onclick="navigate('departmentTab', this)">
+                        <span>💻</span> CSE Framework
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sys-status">
+                SYS.VER: 2026.4<br>
+                STATUS: ENCRYPTED
+            </div>
+        </aside>
+
+        <!-- Right Content Main Stage -->
+        <main class="content-area">
+
+            <!-- TAB 1: Access / Registration Gateway -->
+            <section id="joinTab" class="tab-pane active">
+                <h2 class="section-title">Association Gateway</h2>
+                <p class="section-subtitle">Register or Log In to your active CSE CLOUDS member portal profile.</p>
+
+                <form id="associationForm" onsubmit="handlePortalAccess(event)" class="terminal-form">
+                    
+                    <div class="field-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="usn">University Seat Number (USN)</label>
+                        <input type="text" id="usn" placeholder="e.g., 4SF22CS000" pattern="^4SF[0-9]{2}[A-Z]{2}[0-9]{3}$" title="Please enter a valid SCEM VTU USN format (e.g., 4SF22CS000)" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="batch">Academic Batch (Graduation Year)</label>
+                        <select id="batch" required>
+                            <option value="" disabled selected>Select graduating class</option>
+                            <option value="2027">Class of 2027</option>
+                            <option value="2028">Class of 2028</option>
+                            <option value="2029">Class of 2029</option>
+                            <option value="2030">Class of 2030</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-action">Authenticate & Join Association</button>
+                </form>
+
+                <div id="statusBox"></div>
+            </section>
+
+            <!-- TAB 2: Institutional Directives -->
+            <section id="institutionTab" class="tab-pane">
+                <h2 class="section-title">Institution Directives</h2>
+                <p class="section-subtitle">Sahyadri College of Engineering and Management (SCEM)</p>
+
+                <div class="info-block">
+                    <h3>Our Vision</h3>
+                    <p>To be a premier institution in Technology and Management by fostering excellence in education, innovation, incubation and values to inspire and empower the young minds.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>Our Mission</h3>
+                    <p>Creating an academic ambience to impart holistic education focusing on individual growth, integrity, ethical values and social responsibility.</p>
+                    <p>Develop skill based learning through industry-institution interaction to enhance competency and promote entrepreneurship.</p>
+                    <p>Fostering innovation and creativity through competitive environment with state-of-the-art infrastructure.</p>
+                </div>
+            </section>
+
+            <!-- TAB 3: Department Framework -->
+            <section id="departmentTab" class="tab-pane">
+                <h2 class="section-title">CSE Department Framework</h2>
+                <p class="section-subtitle">Computer Science & Engineering Division</p>
+
+                <div class="info-block">
+                    <h3>Our Vision</h3>
+                    <p>To be a globally recognized center for imparting quality technical education through innovative research and incubation with moral values in the field of computer science and engineering.</p>
+                </div>
+
+                <div class="info-block">
+                    <h3>Our Mission</h3>
+                    <ul class="code-list">
+                        <li>Fostering effective education through internal collaboration with industries to address societal demands</li>
+                        <li>Empowering professionals with strong ethical values and leadership abilities</li>
+                        <li>Developing research and entrepreneurship culture in students and faculty to cultivate lifelong learning</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        function navigate(tabId, element) {
+            document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function handlePortalAccess(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('studentName').value.trim();
+            const usn = document.getElementById('usn').value.trim().toUpperCase();
+            const batch = document.getElementById('batch').value;
+            const statusBox = document.getElementById('statusBox');
+
+            if(name && usn && batch) {
+                statusBox.className = "success";
+                statusBox.style.display = "block";
+                statusBox.innerHTML = `🎉 Access Verified! Welcome <strong>${name}</strong> (${usn}) to the CLOUDS Association [Class of ${batch}]. Initializing student deployment dashboard...`;
+            } else {
+                statusBox.className = "error";
+                statusBox.style.display = "block";
+                statusBox.innerHTML = `⚠️ Access Denied: Please fill out all required fields with valid credentials.`;
+            }
+        }
+    </script>
+</body>
+</html>
