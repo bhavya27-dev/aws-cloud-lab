@@ -45,3 +45,4 @@ cat index.html
 # 6. Copy the HTML file to Apache's public root web directory
 sudo cp index.html /var/www/html/
 
+ip : 3.89.149.126
